@@ -85,13 +85,13 @@ nav a:nth-child(5n+1):hover{border-color:var(--mag)}nav a:nth-child(5n+2):hover{
 .cat:hover .ring{transform:scale(1.04)}.ring{transition:transform .3s}
 
 /* colour blocks */
-.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.blocks>.blk:last-child:nth-child(odd){grid-column:1/-1}
 .blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--c);color:#fff;min-height:380px;cursor:pointer;border:0;padding:0;text-align:left;overflow:hidden}
 .blk .t{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
 .blk h3{font-size:clamp(30px,3vw,42px);color:inherit;margin:0 0 6px}
 .blk span{opacity:.9;font-size:15px}
 .blk em{font-style:normal;margin-top:16px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
-.blk .im{overflow:hidden}.blk img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.blk .im{overflow:hidden;position:relative}.blk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .blk:hover img{transform:scale(1.05)}
 .blk.sf{color:var(--ink)}
 @media(max-width:900px){.blocks{grid-template-columns:1fr}}
@@ -483,6 +483,9 @@ const P=[
  {id:'twin-birds-lamp',dm:[40,20,18],dn:'',bb:[0.3075, 0.14, 0.6908, 0.7793],n:'Twin Birds Driftwood Lamp',c:'Lamps',p:3999,img:['twin-birds-lamp'],r:'clay-walnut',h:48,ar:.481,g:[.55,.09],
   d:'Two birds rise out of a driftwood root, finished in burnished gold, holding a glowing globe above them. Warm and striking on a side table or shelf.',
   mat:'Driftwood, gold finish, globe bulb'},
+ {id:'leaf-panel',dm:[60,38,4],dn:'',bb:[0.03,0.0,0.97,1.0],n:'Van Patti Leaf Wall Panel',c:'Wall art',p:2999,img:['leaf-panel-2'],t:'Just added',r:'sand-oak',h:60,ar:.747,
+  d:'A climbing branch of hand-shaped fibre leaves rising from a little woven pot, set on a polished wood panel with rich, flowing grain. Every leaf was cut, ribbed and placed by hand.',
+  mat:'Natural fibre leaves on polished wood panel, wooden frame'},
  {id:'swan-bird',dm:[45,38,25],dn:'',bb:[0.0475,0.0687,0.9992,0.9993],n:'Hans Swan on Driftwood Root',c:'Driftwood art',p:3499,img:['swan-bird-2','swan-bird-3'],t:'Just added',r:'umber-walnut',h:48,ar:.818,
   d:'A swan carved from burl wood with a turquoise eye, its pine wings raised as it rises from a polished driftwood root. It was shaped by hand from wood found in the Himachal hills.',
   mat:'Burl wood, pine and polished driftwood root'},
@@ -509,10 +512,10 @@ const P=[
   mat:'Beads, clay, painted panel, artificial flowers'}
 ];
 
-const COL=[['Lamps','lotus-lamp','var(--saff)','sf'],['Driftwood art','driftwood-perch','var(--emer)',''],['Figurines','nritya-dancers','var(--peac)',''],['Bottle & vase art','peacock-bottle','var(--mag)','']];
+const COL=[['Lamps','lotus-lamp','var(--saff)','sf'],['Driftwood art','driftwood-perch','var(--emer)',''],['Figurines','nritya-dancers','var(--peac)',''],['Bottle & vase art','peacock-bottle','var(--mag)',''],['Wall art','leaf-panel','var(--red)','']];
 const CC=Object.fromEntries(COL.map(c=>[c[0],c[2]]));
 const VID=['sunflower-lamp','twin-birds-lamp','lotus-lamp','nritya-dancers','peacock-bottle','jute-bottles'];
-const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'Shapes found in river wood','Figurines':'Dancers and musicians in gold','Bottle & vase art':'Upcycled glass, jute and beads'};
+const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'Shapes found in river wood','Figurines':'Dancers and musicians in gold','Bottle & vase art':'Upcycled glass, jute and beads','Wall art':'Hand-shaped leaves on polished wood'};
 const VALS=[['Handmade by one maker','In a small Himachal workshop','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z'],['Natural and upcycled','Driftwood, pine, jute, glass','M5 20c8 0 14-6 14-15C10 5 5 11 5 20zM5 20l8-8'],['Made to your size','Custom pieces on request','M4 18 18 4M7 18l-3 0 0-3M14 4h6v6'],['Packed with care','Wrapped to arrive whole','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8']];
 const STEPS=[['Gather','Fallen wood and roots are collected and dried for weeks.'],['Shape','The form is found, then carved and smoothed by hand.'],['Finish','Polish, paint, jute, beads and gold details.'],['Pack','Wrapped with care so it reaches you whole.']];
 const SHOP={wa:'918219264607',email:'laksh.sharma333@gmail.com'};// wa: WhatsApp number with country code, digits only, e.g. 919876543210
@@ -535,7 +538,7 @@ function stage(p,room,o={}){
 $('yr').textContent=new Date().getFullYear();
 $('steps').innerHTML=STEPS.map(([h,t],i)=>`<div><b>Step ${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
 $('cats').innerHTML=COL.map(([c,i,col])=>`<button class="cat" data-cat="${c}" style="--c:${col}"><span class="ring"><img src="photo/${i}.jpg" alt=""></span>${esc(c)}</button>`).join('');
-$('blocks').innerHTML=COL.map(([c,i,col,cl])=>`<button class="blk ${cl}" data-cat="${c}" style="--c:${col}"><div class="t"><h3>${esc(c)}</h3><span>${BLURB[c]} · ${P.filter(p=>p.c===c).length} pieces</span><em>Shop now</em></div><div class="im"><img src="img/${i}.jpg" alt="" loading="lazy"></div></button>`).join('');
+$('blocks').innerHTML=COL.map(([c,i,col,cl])=>`<button class="blk ${cl}" data-cat="${c}" style="--c:${col}"><div class="t"><h3>${esc(c)}</h3><span>${BLURB[c]} · ${P.filter(p=>p.c===c).length} piece${P.filter(p=>p.c===c).length>1?"s":""}</span><em>Shop now</em></div><div class="im"><img src="img/${i}.jpg" alt="" loading="lazy"></div></button>`).join('');
 // films column
 const setVid=(id,play)=>{const p=byId(id),v=$('pvid');v.src='vid/'+id+'.mp4';v.poster='vid/'+id+'.jpg';$('pcap').innerHTML=`${esc(p.n)}<small>${fmt(p.p)} · <a href="#${id}" style="color:#fff">View piece</a></small>`;document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===id));if(play)v.play().catch(()=>{})};
 $('plist').innerHTML=VID.map(id=>`<button data-pv="${id}" aria-label="Play ${esc(byId(id).n)}"><img src="vid/${id}.jpg" alt=""></button>`).join('');
