@@ -261,6 +261,10 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
 .unique{margin:6px 0 18px;padding:16px 18px;background:linear-gradient(135deg,#fff3d6,#fde3ee);border-left:5px solid var(--mag);display:grid;gap:6px}.unique strong{font-family:var(--serif);font-size:24px;color:var(--mag);line-height:1.1}.unique span{font-size:15px;color:var(--bark)}
 .oneof{background:linear-gradient(120deg,var(--mag),var(--plum));color:#fff;text-align:center;padding:clamp(44px,7vw,84px) 0}.oneof .eyebrow{color:var(--saff)}.oneof h2{color:#fff;font-size:clamp(34px,5vw,58px);margin:.15em 0 .3em}.oneof p{color:#fff;max-width:640px;margin:0 auto 26px;font-size:clamp(16px,1.6vw,19px);line-height:1.6;opacity:.95}.oneof strong{color:#ffd27a}
 .oneof ul{list-style:none;padding:0;margin:0 auto;display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap}.oneof li{display:grid;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.oneof li b{font-family:var(--serif);font-size:clamp(34px,4vw,48px);letter-spacing:0;text-transform:none;color:#ffd27a;line-height:1.1}
+.custom{background:var(--peac);color:#fff}.custom .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.custom .eyebrow{color:var(--saff)}.custom h2{color:#fff}.custom p{color:#fff;opacity:.95;line-height:1.7}.custom strong{color:#ffd27a}
+.csteps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}.csteps li{display:flex;align-items:center;gap:14px;font-size:16px}.csteps b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--saff);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.cform{background:var(--cream);color:var(--ink);padding:clamp(22px,3vw,36px);display:grid;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);border-top:6px solid var(--saff)}.cform h3{margin:0;font-size:28px}.cform label{display:grid;gap:6px;font-size:14px}.cform .small{margin:0;color:var(--mute)}
+@media(max-width:900px){.custom .wrap{grid-template-columns:1fr}}
 .wafab{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 </style>
 </head>
@@ -276,7 +280,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
     <button class="ico" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><b id="cartN"></b></button>
    </div>
   </div>
-  <nav id="nav"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#films">Films &amp; photos</a><a href="#story">Our story</a><a href="#room">In your room</a><a href="#contact">Contact</a></nav>
+  <nav id="nav"><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#custom">Custom orders</a><a href="#films">Films &amp; photos</a><a href="#story">Our story</a><a href="#room">In your room</a><a href="#contact">Contact</a></nav>
  </div>
 </header>
 
@@ -364,6 +368,26 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
 </section>
 <div class="kb"></div>
 
+<section class="sec custom" id="custom">
+ <div class="wrap">
+  <div class="cintro">
+   <span class="eyebrow">Made for you</span>
+   <h2>Tell us what to make. We will make it, just once.</h2>
+   <p>Have an idea of your own? We make <strong>custom pieces to your wish</strong>: a lamp for your corner, a name board, a wall panel, a gift for someone special, or something new altogether. We work with <strong>naturally carved wood, river driftwood, roots, natural fibres, jute and upcycled glass</strong> from the Himachal hills.</p>
+   <ol class="csteps"><li><b>1</b>Share your idea, size and budget</li><li><b>2</b>We reply on WhatsApp with a sketch and price</li><li><b>3</b>We handcraft it, one of a kind, just for you</li></ol>
+  </div>
+  <form class="cform" id="cust">
+   <h3>Request a custom piece</h3>
+   <div class="two"><label>Your name<input class="field" id="cuName" autocomplete="name" required></label><label>Phone or WhatsApp<input class="field" id="cuPhone" type="tel" autocomplete="tel" required></label></div>
+   <label>What would you like us to make?<textarea class="field" id="cuIdea" required placeholder="For example: a driftwood table lamp about 50 cm tall for my living room, with a bird on it"></textarea></label>
+   <div class="two"><label>Material<select class="field" id="cuMat"><option>Not sure, suggest one</option><option>Natural carved wood</option><option>River driftwood or root</option><option>Natural fibre leaves</option><option>Bottle, jute or beads</option></select></label><label>Budget (optional)<input class="field" id="cuBudget" placeholder="₹"></label></div>
+   <button class="btn mag">Send my idea on WhatsApp</button>
+   <p class="small" id="cuOk">You can attach reference photos in WhatsApp after it opens.</p>
+  </form>
+ </div>
+</section>
+<div class="kb"></div>
+
 <section class="sec room" id="room">
  <div class="wrap">
   <div><span class="eyebrow" style="color:var(--peac)">Room view</span><h2>See it in your home before you buy</h2><p>Upload a photo of your hall, bedroom or shelf. Then drag the piece into place and size it. The photo stays on your phone.</p><button class="btn" data-plan="twin-birds-lamp" style="margin-top:10px">Try room view</button></div>
@@ -418,7 +442,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
  <div class="wrap">
   <div><a class="logo" href="#top">Devbhoomi Crafts</a><p style="color:#e7c9d6;margin-top:14px;max-width:26em">Handmade décor from Himachal Pradesh: lamps, driftwood art, figurines and painted pieces.</p></div>
   <div><h4>Shop</h4><a href="#shop" data-cat="Lamps">Lamps</a><a href="#shop" data-cat="Driftwood art">Driftwood art</a><a href="#shop" data-cat="Figurines">Figurines</a><a href="#shop" data-cat="Bottle & vase art">Bottle &amp; vase art</a></div>
-  <div><h4>Help</h4><a href="#contact">Shipping</a><a href="#contact">Returns</a><a href="#contact">Custom orders</a><a href="#contact">Contact</a></div>
+  <div><h4>Help</h4><a href="#contact">Shipping</a><a href="#contact">Returns</a><a href="#custom">Custom orders</a><a href="#contact">Contact</a></div>
   <div><h4>Follow</h4><a href="#contact">Instagram</a><a href="#contact">YouTube</a><a href="#contact">Facebook</a></div>
   <div class="cp">© <span id="yr"></span> Devbhoomi Crafts. Made by hand in Himachal Pradesh.</div>
  </div>
@@ -519,7 +543,7 @@ const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'
 const VALS=[['Handmade by one maker','In a small Himachal workshop','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z'],['Natural and upcycled','Driftwood, pine, jute, glass','M5 20c8 0 14-6 14-15C10 5 5 11 5 20zM5 20l8-8'],['Made to your size','Custom pieces on request','M4 18 18 4M7 18l-3 0 0-3M14 4h6v6'],['Packed with care','Wrapped to arrive whole','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8']];
 const STEPS=[['Gather','Fallen wood and roots are collected and dried for weeks.'],['Shape','The form is found, then carved and smoothed by hand.'],['Finish','Polish, paint, jute, beads and gold details.'],['Pack','Wrapped with care so it reaches you whole.']];
 const SHOP={wa:'918219264607',email:'laksh.sharma333@gmail.com'};// wa: WhatsApp number with country code, digits only, e.g. 919876543210
-const FAQ=[['Will I get the exact piece in the photos?','Yes. Every piece is made only once and is one of a kind, so the piece in the photos is the one you receive. No copies are made.'],['How long does delivery take?','Most pieces are ready to ship in 2 to 4 days and reach you in about a week anywhere in India. Custom pieces take longer; we will tell you the date before you pay.'],['What if my piece arrives damaged?','Send a photo within 48 hours of delivery and we will repair, replace or refund it.'],['Will my piece look exactly like the photo?','Every piece is made by hand from natural wood, so grain, colour and shape vary a little. That is what makes yours one of a kind.'],['Can I order a custom piece?','Yes. Lamps, driftwood pieces and bottle art can be made to your size, colours or theme. Use the contact form to ask.'],['How do I care for wooden pieces?','Dust with a dry soft cloth. Keep away from rain, damp walls and long hours of strong sun.']];
+const FAQ=[['Will I get the exact piece in the photos?','Yes. Every piece is made only once and is one of a kind, so the piece in the photos is the one you receive. No copies are made.'],['How long does delivery take?','Most pieces are ready to ship in 2 to 4 days and reach you in about a week anywhere in India. Custom pieces take longer; we will tell you the date before you pay.'],['What if my piece arrives damaged?','Send a photo within 48 hours of delivery and we will repair, replace or refund it.'],['Will my piece look exactly like the photo?','Every piece is made by hand from natural wood, so grain, colour and shape vary a little. That is what makes yours one of a kind.'],['Can I order a custom piece?','Yes. Lamps, driftwood pieces and bottle art can be made to your size, colours or theme. Use the Custom orders form and we will reply on WhatsApp.'],['How do I care for wooden pieces?','Dust with a dry soft cloth. Keep away from rain, damp walls and long hours of strong sun.']];
 
 const $=i=>document.getElementById(i), fmt=n=>'₹'+n.toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -555,7 +579,7 @@ $('gallery').innerHTML=GAL.map(([src,p])=>`<button data-lb="${src}" style="--c:$
  H.classList.add('d');tick();
  $('dots').onclick=e=>{const d=e.target.closest('[data-dot]');if(d){go(+d.dataset.dot);tick()}};
  $('hPlay').onclick=()=>{run=!run;$('hPlay').textContent=run?'❚❚':'▶';$('hPlay').setAttribute('aria-label',run?'Pause slideshow':'Play slideshow');tick()};}
-{const M=['Every piece is one of a kind: made only once, never copied','Free shipping across India on orders over ₹3,000','Custom sizes and gift orders welcome','Each piece is made by hand in Himachal Pradesh'];let i=0;setInterval(()=>{i=(i+1)%M.length;$('promo').textContent=M[i]},4500)}
+{const M=['Every piece is one of a kind: made only once, never copied','Custom pieces made to your idea: tell us what to make','Free shipping across India on orders over ₹3,000','Custom sizes and gift orders welcome','Each piece is made by hand in Himachal Pradesh'];let i=0;setInterval(()=>{i=(i+1)%M.length;$('promo').textContent=M[i]},4500)}
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('insta').innerHTML=['sunflower-lamp','nritya-dancers','peacock-bottle','jute-bottles','twin-birds-lamp','ganesha-vases'].map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join('');
 $('chips').innerHTML=['All',...COL.map(c=>c[0])].map(c=>`<button class="chip" data-chip="${c}" style="--c:${CC[c]||'var(--ink)'}">${esc(c)}</button>`).join('');
@@ -595,7 +619,7 @@ function page(p){
  $('pview').innerHTML=`<div class="crumb"><a href="#top">Home</a> / <a href="#shop" data-cat="${esc(p.c)}">${esc(p.c)}</a> / ${esc(p.n)}</div>
  <div class="pg"><div class="gal"><div class="thumbs">${views.map((v,i)=>`<button data-v="${i}" class="${v.v?'pv':''}" aria-pressed="${!i}" aria-label="${v.l} view"><img src="${v.src}" alt=""></button>`).join('')}</div><div class="main" id="pmain"></div></div>
  <div class="info"><span class="eyebrow" style="margin:0;color:${CC[p.c]}">${esc(p.c)}</span><h1>${esc(p.n)}</h1><div class="price">${fmt(p.p)}${p.m?`<s>${fmt(p.m)}</s>`:''}</div>
- <div class="unique"><strong>One of a kind. Made only once.</strong><span>This exact piece was designed and handcrafted once, by hand, in Himachal. There is no copy of it, and there never will be. When it is sold, it is gone.</span></div><span class="badge">Only 1 available · ready to ship in 2 to 4 days</span>
+ <div class="unique"><strong>One of a kind. Made only once.</strong><span>This exact piece was designed and handcrafted once, by hand, in Himachal. There is no copy of it, and there never will be. When it is sold, it is gone. Want something like it made for you? <a href="#custom" style="color:var(--mag);font-weight:600">Request a custom piece</a></span></div><span class="badge">Only 1 available · ready to ship in 2 to 4 days</span>
  <p>${esc(p.d)}</p>
  <div class="buy"><button class="btn" id="pAdd">Add to cart</button><button class="btn line full" id="pBuy">Buy it now</button></div>
  <div style="display:flex;gap:22px;flex-wrap:wrap"><button class="ulink" data-plan="${p.id}">View in your room</button><button class="ulink" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}">${wish.includes(p.id)?'Saved to favourites':'Save to favourites'}</button><button class="ulink" id="pShare">Copy link</button></div>
@@ -675,6 +699,7 @@ $('menuBtn').onclick=()=>$('nav').classList.toggle('open');
 $('q').oninput=render;$('sort').onchange=render;
 $('news').onsubmit=e=>{e.preventDefault();$('newsOk').textContent='Thank you! You are on the list.';e.target.reset()};
 const waGo=m=>{if(SHOP.wa){open('https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(m),'_blank','noopener');return true}return false};
+$('cust').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value,m=`Custom piece request\nName: ${v('cuName')}\nPhone: ${v('cuPhone')}\nIdea: ${v('cuIdea')}\nMaterial: ${v('cuMat')}`+(v('cuBudget')?`\nBudget: ${v('cuBudget')}`:'');$('cuOk').textContent=waGo(m)?'Opening WhatsApp… press send there, and attach any photos.':'Thank you! Custom requests open very soon.';e.target.reset()};
 $('ask').onsubmit=e=>{e.preventDefault();const f=e.target,m='Hello, I am '+$('askName').value+' ('+$('askReach').value+').\n'+[...f.querySelectorAll('textarea')].map(x=>x.value).join('\n');$('askOk').textContent=waGo(m)?'Opening WhatsApp to send your message…':'Thanks, '+$('askName').value+'. Messages open very soon. Please check back shortly.';f.reset()};
 $('coForm').onsubmit=e=>{e.preventDefault();
  const id='DBC-'+Math.floor(100000+Math.random()*900000),pay=document.querySelector('[name=pay]:checked').value,st=total(),sh=ship(st),v=i=>$(i).value;
