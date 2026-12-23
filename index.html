@@ -513,6 +513,9 @@ const P=[
  {id:'stump-stand-b',dm:[40,18,18],dn:'Stand only',bb:[0.33,0.56,0.6,0.965],n:'Jadh Slim Log Plant Stand',c:'Plant stands',p:1499,img:[],t:'Just added',r:'umber-walnut',h:40,ar:.576,
   d:'A slim, tall log with a deep mahogany tone and one carved-out knot. It lifts a plant to window height and fits neatly into a corner. Shaped and polished by hand from a single piece of wood.',
   mat:'Solid natural log, hand-polished finish. Pot and plant are not included'},
+ {id:'burl-trunk',dm:[90,30,22],dn:'With base',bb:[0.32,0.07,0.68,0.99],n:'Vriksha Burl Trunk Sculpture',c:'Driftwood art',p:6999,img:['burl-trunk-2','burl-trunk-3'],t:'Just added',r:'umber-walnut',h:90,ar:.363,
+  d:'A tall, sculptural section of old Himachal wood, crowned with knotted burls and a hollow branch at its side. Its shape was left as nature made it, then cleaned, sealed and polished by hand until every swirl of grain shines. A statement piece for an entrance, a living-room corner or an office.',
+  mat:'Natural burl wood trunk on a solid wood base, hand-polished glossy finish'},
  {id:'leaf-panel',dm:[60,38,4],dn:'',bb:[0.03,0.0,0.97,1.0],n:'Van Patti Leaf Wall Panel',c:'Wall art',p:2999,img:['leaf-panel-2'],t:'Just added',r:'sand-oak',h:60,ar:.747,
   d:'A climbing branch of hand-shaped fibre leaves rising from a little woven pot, set on a polished wood panel with rich, flowing grain. Every leaf was cut, ribbed and placed by hand.',
   mat:'Natural fibre leaves on polished wood panel, wooden frame'},
@@ -550,7 +553,7 @@ const P=[
 
 const COL=[['Lamps','lotus-lamp','var(--saff)','sf'],['Driftwood art','driftwood-perch','var(--emer)',''],['Figurines','nritya-dancers','var(--peac)',''],['Bottle & vase art','peacock-bottle','var(--mag)',''],['Wall art','leaf-panel','var(--red)',''],['Plant stands','stump-stand','var(--emer)','']];
 const CC=Object.fromEntries(COL.map(c=>[c[0],c[2]]));
-const VID=['stump-stand','swan-bird','peacock-bottle','nritya-dancers','hoopoe-bird','vine-vase','flute-player','jute-bottles','sunflower-lamp','twin-birds-lamp','lotus-lamp'];
+const VID=['burl-trunk','stump-stand','swan-bird','peacock-bottle','nritya-dancers','hoopoe-bird','vine-vase','flute-player','jute-bottles','sunflower-lamp','twin-birds-lamp','lotus-lamp'];
 const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'Shapes found in river wood','Figurines':'Dancers and musicians in gold','Bottle & vase art':'Upcycled glass, jute and beads','Wall art':'Hand-shaped leaves on polished wood','Plant stands':'Whole tree trunks, polished by hand'};
 const VALS=[['Handmade by one maker','In a small Himachal workshop','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z'],['Natural and upcycled','Driftwood, pine, jute, glass','M5 20c8 0 14-6 14-15C10 5 5 11 5 20zM5 20l8-8'],['Made to your size','Custom pieces on request','M4 18 18 4M7 18l-3 0 0-3M14 4h6v6'],['Packed with care','Wrapped to arrive whole','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8']];
 const STEPS=[['Gather','Fallen wood and roots are collected and dried for weeks.'],['Shape','The form is found, then carved and smoothed by hand.'],['Finish','Polish, paint, jute, beads and gold details.'],['Pack','Wrapped with care so it reaches you whole.']];
