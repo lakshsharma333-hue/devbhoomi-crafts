@@ -201,7 +201,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
 .info{position:sticky;top:130px;display:grid;gap:14px}
 .info h1{font-size:clamp(38px,4vw,56px);margin:0}.info .price{font-size:23px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:14px}.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--emer)}
-.buy{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.buy{display:grid;grid-template-columns:1fr;gap:10px}
 .qty{display:inline-flex;align-items:center;border:1.5px solid var(--ink);min-height:50px}
 .qty button{width:44px;height:46px;border:0;background:none;cursor:pointer;font-size:18px}.qty span{min-width:26px;text-align:center}
 .buy .btn{width:100%}.buy .full{grid-column:1/-1}
@@ -257,11 +257,15 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:var(--cream);padding:13px 24px;z-index:60;transition:transform .3s;border-left:4px solid var(--saff)}
 .toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ooak{position:absolute;bottom:12px;left:12px;z-index:2;background:rgba(251,244,232,.95);color:var(--mag);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--mag)}
+.unique{margin:6px 0 18px;padding:16px 18px;background:linear-gradient(135deg,#fff3d6,#fde3ee);border-left:5px solid var(--mag);display:grid;gap:6px}.unique strong{font-family:var(--serif);font-size:24px;color:var(--mag);line-height:1.1}.unique span{font-size:15px;color:var(--bark)}
+.oneof{background:linear-gradient(120deg,var(--mag),var(--plum));color:#fff;text-align:center;padding:clamp(44px,7vw,84px) 0}.oneof .eyebrow{color:var(--saff)}.oneof h2{color:#fff;font-size:clamp(34px,5vw,58px);margin:.15em 0 .3em}.oneof p{color:#fff;max-width:640px;margin:0 auto 26px;font-size:clamp(16px,1.6vw,19px);line-height:1.6;opacity:.95}.oneof strong{color:#ffd27a}
+.oneof ul{list-style:none;padding:0;margin:0 auto;display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap}.oneof li{display:grid;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.oneof li b{font-family:var(--serif);font-size:clamp(34px,4vw,48px);letter-spacing:0;text-transform:none;color:#ffd27a;line-height:1.1}
 .wafab{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
-<div class="promo" id="promo">Free shipping across India on orders over ₹3,000</div>
+<div class="promo" id="promo">Every piece is one of a kind: made only once, never copied</div>
 <header>
  <div class="wrap">
   <div class="hrow">
@@ -294,6 +298,14 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
   </div>
  </div>
  <div class="hctl"><span id="dots" style="display:flex;gap:8px"></span><button class="ico" id="hPlay" aria-label="Pause slideshow">❚❚</button></div>
+</section>
+<section class="oneof" aria-label="One of a kind">
+ <div class="wrap">
+  <span class="eyebrow">Handcrafted in Himachal</span>
+  <h2>Every piece is one of one</h2>
+  <p>Each piece is designed and made by hand <strong>only once</strong>. There is <strong>no copy</strong>, no mould and no factory. The piece you buy is the only one like it in the world.</p>
+  <ul><li><b>100%</b>handcrafted</li><li><b>1 of 1</b>made only once</li><li><b>0</b>copies, ever</li></ul>
+ </div>
 </section>
 <div class="kb"></div>
 
@@ -462,34 +474,37 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-to
 {
 const ROOMS={'sand-oak':'Sand wall','clay-walnut':'Clay wall','umber-walnut':'Umber wall'};
 const P=[
- {id:'sunflower-lamp',dm:[55,30,25],dn:'',bb:[0.2583, 0.04, 0.7408, 0.7793],n:'Surajmukhi Sunflower Lamp',c:'Lamps',p:4500,m:5200,img:['sunflower-lamp','sunflower-lamp-2'],t:'Bestseller',r:'umber-walnut',h:55,ar:.523,g:[.47,.1],
+ {id:'sunflower-lamp',dm:[55,30,25],dn:'',bb:[0.2583, 0.04, 0.7408, 0.7793],n:'Surajmukhi Sunflower Lamp',c:'Lamps',p:4499,img:['sunflower-lamp','sunflower-lamp-2'],t:'Bestseller',r:'umber-walnut',h:55,ar:.523,g:[.47,.1],
   d:'A table lamp grown from a single piece of dark driftwood, crowned with a hand-carved pine sunflower that holds the bulb. A second carved bloom and wooden leaves climb the stem. Switched on, it throws a soft, warm glow through the petals.',
   mat:'Driftwood, carved pine, LED globe bulb'},
- {id:'lotus-lamp',dm:[70,35,35],dn:'',bb:[0.2917, 0.0267, 0.7067, 0.7793],n:'Kamal Lotus Lamp',c:'Lamps',p:3800,img:['lotus-lamp'],t:'New',r:'sand-oak',h:62,ar:.442,
+ {id:'lotus-lamp',dm:[70,35,35],dn:'',bb:[0.2917, 0.0267, 0.7067, 0.7793],n:'Kamal Lotus Lamp',c:'Lamps',p:4999,img:['lotus-lamp'],r:'sand-oak',h:62,ar:.442,
   d:'A carved wooden lotus bud with open petals, set on a round tabletop raised by twisting wooden branches. A quiet, sculptural piece for a corner or a puja room.',
   mat:'Seasoned wood, hand-carved'},
- {id:'twin-birds-lamp',dm:[40,20,18],dn:'',bb:[0.3075, 0.14, 0.6908, 0.7793],n:'Twin Birds Driftwood Lamp',c:'Lamps',p:4200,img:['twin-birds-lamp'],r:'clay-walnut',h:48,ar:.481,g:[.55,.09],
+ {id:'twin-birds-lamp',dm:[40,20,18],dn:'',bb:[0.3075, 0.14, 0.6908, 0.7793],n:'Twin Birds Driftwood Lamp',c:'Lamps',p:3999,img:['twin-birds-lamp'],r:'clay-walnut',h:48,ar:.481,g:[.55,.09],
   d:'Two birds rise out of a driftwood root, finished in burnished gold, holding a glowing globe above them. Warm and striking on a side table or shelf.',
   mat:'Driftwood, gold finish, globe bulb'},
- {id:'driftwood-perch',dm:[50,35,15],dn:'',bb:[0.2775, 0.08, 0.7217, 0.7793],n:'Driftwood Perch Stand',c:'Driftwood art',p:2800,img:['driftwood-perch'],r:'umber-walnut',h:53,ar:.509,
+ {id:'swan-bird',dm:[45,38,25],dn:'',bb:[0.0475,0.0687,0.9992,0.9993],n:'Hans Swan on Driftwood Root',c:'Driftwood art',p:3499,img:['swan-bird-2','swan-bird-3'],t:'Just added',r:'umber-walnut',h:48,ar:.818,
+  d:'A swan carved from burl wood with a turquoise eye, its pine wings raised as it rises from a polished driftwood root. It was shaped by hand from wood found in the Himachal hills.',
+  mat:'Burl wood, pine and polished driftwood root'},
+ {id:'driftwood-perch',dm:[50,35,15],dn:'',bb:[0.2775, 0.08, 0.7217, 0.7793],n:'Driftwood Perch Stand',c:'Driftwood art',p:2499,img:['driftwood-perch'],r:'umber-walnut',h:53,ar:.509,
   d:'A sweeping branch of polished driftwood, ending in a carved bird head. Use it as a sculpture or hang your necklaces and keys from its arm.',
   mat:'Polished driftwood on wooden base'},
- {id:'driftwood-sculptures',dm:[45,15,12],dn:'Tallest piece; others about 30–40 cm',bb:[0.1483, 0.26, 0.8508, 0.7793],n:'River Spirits Driftwood Set',c:'Driftwood art',p:5500,img:['driftwood-sculptures'],t:'Set',r:'sand-oak',h:43,ar:1.083,
+ {id:'driftwood-sculptures',dm:[45,15,12],dn:'Tallest piece; others about 30–40 cm',bb:[0.1483, 0.26, 0.8508, 0.7793],n:'River Spirits Driftwood Set',c:'Driftwood art',p:4999,img:['driftwood-sculptures'],t:'Set',r:'sand-oak',h:43,ar:1.083,
   d:'Standing driftwood sculptures, each left in the shape the river gave it and polished to a deep glow. Sold as a set; ask us for single pieces.',
   mat:'Polished driftwood, round bases'},
- {id:'flute-player',dm:[20,11,10],dn:'',bb:[0.3375, 0.28, 0.6617, 0.7793],n:'Bansuri Player Figurine',c:'Figurines',p:1800,img:['flute-player'],r:'sand-oak',h:36,ar:.52,
+ {id:'flute-player',dm:[20,11,10],dn:'',bb:[0.3375, 0.28, 0.6617, 0.7793],n:'Bansuri Player Figurine',c:'Figurines',p:1299,img:['flute-player'],r:'sand-oak',h:36,ar:.52,
   d:'A seated flute player in matte black with bright gold bands, made in a modern tribal style. Small enough for a desk, bold enough for a shelf.',
   mat:'Hand-painted resin and clay'},
- {id:'nritya-dancers',dm:[30,22,12],dn:'Each dancer',bb:[0.1, 0.33, 0.8992, 0.7793],n:'Nritya Dancers, Pair',c:'Figurines',p:3500,img:['nritya-dancers'],t:'Pair',r:'umber-walnut',h:38,ar:1.422,
+ {id:'nritya-dancers',dm:[30,22,12],dn:'Each dancer',bb:[0.1, 0.33, 0.8992, 0.7793],n:'Nritya Dancers, Pair',c:'Figurines',p:2499,img:['nritya-dancers'],t:'Pair',r:'umber-walnut',h:38,ar:1.422,
   d:'Two dancers caught mid-spin, their skirts built from layered antique-gold petals, each on a wooden block base. A graceful pair for a showcase or a wedding gift.',
   mat:'Hand-painted, antique gold finish, wood base'},
- {id:'peacock-bottle',dm:[32,12,8],dn:'',bb:[0.355, 0.16, 0.6442, 0.7793],n:'Mor Peacock Bottle Art',c:'Bottle & vase art',p:1500,img:['peacock-bottle'],r:'clay-walnut',h:43,ar:.374,
+ {id:'peacock-bottle',dm:[32,12,8],dn:'',bb:[0.355, 0.16, 0.6442, 0.7793],n:'Mor Peacock Bottle Art',c:'Bottle & vase art',p:999,img:['peacock-bottle'],r:'clay-walnut',h:43,ar:.374,
   d:'A glass bottle reborn as a golden canvas, with a sculpted peacock perched on top and its blue-green tail trailing down the side. Raised flowers finish the front.',
   mat:'Upcycled glass bottle, clay relief, acrylic paint'},
- {id:'jute-bottles',dm:[30,8,8],dn:'Each bottle',bb:[0.1633, 0.22, 0.835, 0.7793],n:'Pahadi Lady Jute Bottles',c:'Bottle & vase art',p:2400,img:['jute-bottles'],t:'Set of 3',r:'sand-oak',h:41,ar:.961,
+ {id:'jute-bottles',dm:[30,8,8],dn:'Each bottle',bb:[0.1633, 0.22, 0.835, 0.7793],n:'Pahadi Lady Jute Bottles',c:'Bottle & vase art',p:1299,img:['jute-bottles'],t:'Set of 3',r:'sand-oak',h:41,ar:.961,
   d:'Bottles wrapped in jute and dressed as pahadi women in orange and green, with straw hats, pearls and ribbons, beside a vine-covered beaded bottle.',
   mat:'Upcycled bottles, jute, clay, beads'},
- {id:'ganesha-vases',dm:[25,15,15],dn:'Each vase without flowers; about 40 cm with flowers',bb:[0.1725, 0.26, 0.8267, 0.7793],n:'Beaded Ganesha Vases, Pair',c:'Bottle & vase art',p:2200,img:['ganesha-vases'],r:'sand-oak',h:41,ar:1.008,
+ {id:'ganesha-vases',dm:[25,15,15],dn:'Each vase without flowers; about 40 cm with flowers',bb:[0.1725, 0.26, 0.8267, 0.7793],n:'Beaded Ganesha Vases, Pair',c:'Bottle & vase art',p:1499,img:['ganesha-vases'],r:'sand-oak',h:41,ar:1.008,
   d:'Two round vases covered bead by bead, one with a red Ganesha panel, filled with long-lasting flowers. A warm welcome for an entrance table.',
   mat:'Beads, clay, painted panel, artificial flowers'}
 ];
@@ -501,7 +516,7 @@ const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'
 const VALS=[['Handmade by one maker','In a small Himachal workshop','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z'],['Natural and upcycled','Driftwood, pine, jute, glass','M5 20c8 0 14-6 14-15C10 5 5 11 5 20zM5 20l8-8'],['Made to your size','Custom pieces on request','M4 18 18 4M7 18l-3 0 0-3M14 4h6v6'],['Packed with care','Wrapped to arrive whole','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8']];
 const STEPS=[['Gather','Fallen wood and roots are collected and dried for weeks.'],['Shape','The form is found, then carved and smoothed by hand.'],['Finish','Polish, paint, jute, beads and gold details.'],['Pack','Wrapped with care so it reaches you whole.']];
 const SHOP={wa:'918219264607',email:'laksh.sharma333@gmail.com'};// wa: WhatsApp number with country code, digits only, e.g. 919876543210
-const FAQ=[['How long does delivery take?','Most pieces are ready to ship in 2 to 4 days and reach you in about a week anywhere in India. Custom pieces take longer; we will tell you the date before you pay.'],['What if my piece arrives damaged?','Send a photo within 48 hours of delivery and we will repair, replace or refund it.'],['Will my piece look exactly like the photo?','Every piece is made by hand from natural wood, so grain, colour and shape vary a little. That is what makes yours one of a kind.'],['Can I order a custom piece?','Yes. Lamps, driftwood pieces and bottle art can be made to your size, colours or theme. Use the contact form to ask.'],['How do I care for wooden pieces?','Dust with a dry soft cloth. Keep away from rain, damp walls and long hours of strong sun.']];
+const FAQ=[['Will I get the exact piece in the photos?','Yes. Every piece is made only once and is one of a kind, so the piece in the photos is the one you receive. No copies are made.'],['How long does delivery take?','Most pieces are ready to ship in 2 to 4 days and reach you in about a week anywhere in India. Custom pieces take longer; we will tell you the date before you pay.'],['What if my piece arrives damaged?','Send a photo within 48 hours of delivery and we will repair, replace or refund it.'],['Will my piece look exactly like the photo?','Every piece is made by hand from natural wood, so grain, colour and shape vary a little. That is what makes yours one of a kind.'],['Can I order a custom piece?','Yes. Lamps, driftwood pieces and bottle art can be made to your size, colours or theme. Use the contact form to ask.'],['How do I care for wooden pieces?','Dust with a dry soft cloth. Keep away from rain, damp walls and long hours of strong sun.']];
 
 const $=i=>document.getElementById(i), fmt=n=>'₹'+n.toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -537,7 +552,7 @@ $('gallery').innerHTML=GAL.map(([src,p])=>`<button data-lb="${src}" style="--c:$
  H.classList.add('d');tick();
  $('dots').onclick=e=>{const d=e.target.closest('[data-dot]');if(d){go(+d.dataset.dot);tick()}};
  $('hPlay').onclick=()=>{run=!run;$('hPlay').textContent=run?'❚❚':'▶';$('hPlay').setAttribute('aria-label',run?'Pause slideshow':'Play slideshow');tick()};}
-{const M=['Free shipping across India on orders over ₹3,000','Custom sizes and gift orders welcome','Each piece is made by hand in Himachal Pradesh'];let i=0;setInterval(()=>{i=(i+1)%M.length;$('promo').textContent=M[i]},4500)}
+{const M=['Every piece is one of a kind: made only once, never copied','Free shipping across India on orders over ₹3,000','Custom sizes and gift orders welcome','Each piece is made by hand in Himachal Pradesh'];let i=0;setInterval(()=>{i=(i+1)%M.length;$('promo').textContent=M[i]},4500)}
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('insta').innerHTML=['sunflower-lamp','nritya-dancers','peacock-bottle','jute-bottles','twin-birds-lamp','ganesha-vases'].map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join('');
 $('chips').innerHTML=['All',...COL.map(c=>c[0])].map(c=>`<button class="chip" data-chip="${c}" style="--c:${CC[c]||'var(--ink)'}">${esc(c)}</button>`).join('');
@@ -545,7 +560,7 @@ $('featStage').innerHTML=stage(byId('twin-birds-lamp'),'clay-walnut',{h:40,x:36}
 {const s=$('featStage').querySelector('.sc'),p=byId('nritya-dancers');s.querySelector('.tint').insertAdjacentHTML('beforebegin',`<div class="pw" style="--h:22%;--x:68%;aspect-ratio:${p.ar}"><img src="cut/${p.id}.webp" alt=""></div>`)}
 
 const card=p=>`<article class="card" style="--c:${CC[p.c]}">
- <a class="im" href="#${p.id}" aria-label="${esc(p.n)}"><img src="photo/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy">${p.t?`<span class="tag">${p.t}</span>`:''}</a>
+ <a class="im" href="#${p.id}" aria-label="${esc(p.n)}"><img src="photo/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy">${p.t?`<span class="tag">${p.t}</span>`:''}<span class="ooak">One of a kind</span></a>
  <button class="ico heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save to favourites">${heart}</button>
  <button class="quick" data-add="${p.id}">Add to cart</button>
  <div class="bd"><span class="meta">${esc(p.c)} · ${p.dm[0]} cm tall</span><h3><a href="#${p.id}" style="text-decoration:none">${esc(p.n)}</a></h3><span class="price">${fmt(p.p)}${p.m?`<s>${fmt(p.m)}</s>`:''}</span></div></article>`;
@@ -567,19 +582,19 @@ function drawCart(){
  $('cartFoot').innerHTML=E.length?`<div class="sum"><span>Subtotal</span><span>${fmt(t)}</span></div><div class="sum"><span>Shipping</span><span>${sh?fmt(sh):'Free'}</span></div>${sh?`<div class="small">Add ${fmt(3000-t)} more for free shipping</div>`:''}<div class="sum t"><span>Total</span><span>${fmt(t+sh)}</span></div><button class="btn" id="goCo">Checkout</button>`:'';
  counts();
 }
-function add(id,q=1){cart[id]=(cart[id]||0)+q;drawCart();toast(byId(id).n+' added to cart')}
+function add(id,q=1){if(cart[id]){drawCart();toast('This one-of-a-kind piece is already in your cart');return}cart[id]=1;drawCart();toast(byId(id).n+' added to cart')}
 
 function page(p){
- const views=[{l:'Studio',src:'photo/'+p.id+'.jpg',s:1},...(VID.includes(p.id)?[{l:'Film',src:'vid/'+p.id+'.jpg',v:'vid/'+p.id+'.mp4'}]:[]),...p.img.map(i=>({l:'Original',src:'img/'+i+'.jpg'}))];
+ const views=[{l:'Studio',src:'photo/'+p.id+'.jpg',s:1},...(VID.includes(p.id)?[{l:'Film',src:'vid/'+p.id+'.jpg',v:'vid/'+p.id+'.mp4'}]:[]),...p.img.map((i,n)=>({l:'Photo '+(n+2),src:'img/'+i+'.jpg'}))];
  const [x0,y0,x1,y1]=p.bb;
  const dims=`<div class="dimo" id="dimo"><i class="vh" style="left:${x0*100-4}%;top:${y0*100}%;height:${(y1-y0)*100}%"></i><b style="left:${x0*100-4}%;top:${(y0+y1)*50}%">H ${p.dm[0]} cm</b><i class="vw" style="left:${x0*100}%;top:${y1*100+3}%;width:${(x1-x0)*100}%"></i><b style="left:${(x0+x1)*50}%;top:${y1*100+3}%">W ${p.dm[1]} cm</b></div>`;
  const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).concat(P.filter(x=>x.c!==p.c)).slice(0,4);
  $('pview').innerHTML=`<div class="crumb"><a href="#top">Home</a> / <a href="#shop" data-cat="${esc(p.c)}">${esc(p.c)}</a> / ${esc(p.n)}</div>
  <div class="pg"><div class="gal"><div class="thumbs">${views.map((v,i)=>`<button data-v="${i}" class="${v.v?'pv':''}" aria-pressed="${!i}" aria-label="${v.l} view"><img src="${v.src}" alt=""></button>`).join('')}</div><div class="main" id="pmain"></div></div>
  <div class="info"><span class="eyebrow" style="margin:0;color:${CC[p.c]}">${esc(p.c)}</span><h1>${esc(p.n)}</h1><div class="price">${fmt(p.p)}${p.m?`<s>${fmt(p.m)}</s>`:''}</div>
- <span class="badge">Handmade · ready to ship in 2 to 4 days</span>
+ <div class="unique"><strong>One of a kind. Made only once.</strong><span>This exact piece was designed and handcrafted once, by hand, in Himachal. There is no copy of it, and there never will be. When it is sold, it is gone.</span></div><span class="badge">Only 1 available · ready to ship in 2 to 4 days</span>
  <p>${esc(p.d)}</p>
- <div class="buy"><div class="qty"><button id="pqm" aria-label="Less">−</button><span id="pq">1</span><button id="pqp" aria-label="More">+</button></div><button class="btn" id="pAdd">Add to cart</button><button class="btn line full" id="pBuy">Buy it now</button></div>
+ <div class="buy"><button class="btn" id="pAdd">Add to cart</button><button class="btn line full" id="pBuy">Buy it now</button></div>
  <div style="display:flex;gap:22px;flex-wrap:wrap"><button class="ulink" data-plan="${p.id}">View in your room</button><button class="ulink" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}">${wish.includes(p.id)?'Saved to favourites':'Save to favourites'}</button><button class="ulink" id="pShare">Copy link</button></div>
  <div class="acc"><details open><summary>Details and dimensions</summary><dl class="spec"><dt>Dimensions</dt><dd>${dimTxt(p)} (H × W × D)${p.dn?`<br><span class="small">${esc(p.dn)}</span>`:''}<br><span class="small">Approximate, being confirmed</span></dd><dt>Material</dt><dd>${esc(p.mat)}</dd><dt>Made in</dt><dd>Himachal Pradesh, by hand</dd></dl></details>
  <details><summary>Care</summary><p>Dust with a dry soft cloth. Keep away from rain, damp walls and long hours of strong sun.</p></details>
@@ -590,7 +605,7 @@ function page(p){
  const show=i=>{const v=views[i];$('pmain').innerHTML=(v.v?`<video src="${v.v}" poster="${v.src}" muted loop playsinline autoplay controls></video>`:`<img src="${v.src}" alt="${esc(p.n)}">`)+(v.s?dims+'<button class="dimbtn" id="dimBtn">Show size</button>':'');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i));const d=$('dimBtn');if(d)d.onclick=()=>{d.textContent=$('dimo').classList.toggle('on')?'Hide size':'Show size'}};
  show(0);
  $('pview').querySelector('.thumbs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(+b.dataset.v)};
- let q=1;$('pqm').onclick=()=>{q=Math.max(1,q-1);$('pq').textContent=q};$('pqp').onclick=()=>{q++;$('pq').textContent=q};
+ let q=1;
  $('pAdd').onclick=()=>add(p.id,q);$('pBuy').onclick=()=>{cart[p.id]=(cart[p.id]||0)+q;drawCart();openCo()};
  $('pShare').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+p.id);toast('Link copied')}catch{toast('Copy not allowed here')}};
 }
@@ -643,7 +658,7 @@ document.addEventListener('click',e=>{
  if(v=g('data-chip')){cat=v;showWish=false;render()}
  if(v=g('data-cat')){e.preventDefault();cat=v;showWish=false;render();if(location.hash.slice(1)!=='shop')location.hash='shop';else $('shop').scrollIntoView()}
  if(v=g('data-plroom')){if(pl.own){URL.revokeObjectURL(pl.own);pl.own=null;$('plFile').value='';pl.y=26.6}pl.room=v;plDraw()}
- if(v=g('data-inc')){cart[v]++;drawCart()}
+ if(v=g('data-inc')){toast('Each piece is one of a kind, so there is only 1')}
  if(v=g('data-dec')){cart[v]>1?cart[v]--:delete cart[v];drawCart()}
  if(v=g('data-rm')){delete cart[v];drawCart()}
  if(e.target.id==='goCo')openCo();
