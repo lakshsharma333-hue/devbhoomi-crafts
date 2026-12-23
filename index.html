@@ -522,6 +522,9 @@ const P=[
  {id:'heron-bird',dm:[38,14,12],dn:'With base',bb:[0.25,0.07,0.73,0.95],n:'Bagula Driftwood Heron',c:'Driftwood art',p:1799,img:['heron-bird-2'],t:'Just added',r:'umber-walnut',h:38,ar:.441,
   d:'A slender heron rising from a single piece of river driftwood, its long neck lifted and beak pointed to the sky. A tiny crystal eye catches the light. The wood was shaped, toned from honey to deep mahogany and polished by hand, then set on a round dark base.',
   mat:'Natural driftwood, crystal eye, round wooden base, hand-polished glossy finish'},
+ {id:'parrot-bird',dm:[35,18,12],dn:'With base',bb:[0.27,0.07,0.74,0.98],n:'Tota Driftwood Parrot',c:'Driftwood art',p:1699,img:['parrot-bird-2'],t:'Just added',r:'umber-walnut',h:35,ar:.411,
+  d:'A playful parrot found in a twisted piece of river driftwood, with a crested head, a curved beak, one wing swept out and a long tail. We shaped the details, toned it a rich red-brown and polished it to a high gloss, then set it on a round natural wood base.',
+  mat:'Natural driftwood, round natural wood base, hand-polished glossy finish'},
  {id:'leaf-panel',dm:[60,38,4],dn:'',bb:[0.03,0.0,0.97,1.0],n:'Van Patti Leaf Wall Panel',c:'Wall art',p:2999,img:['leaf-panel-2'],t:'Just added',r:'sand-oak',h:60,ar:.747,
   d:'A climbing branch of hand-shaped fibre leaves rising from a little woven pot, set on a polished wood panel with rich, flowing grain. Every leaf was cut, ribbed and placed by hand.',
   mat:'Natural fibre leaves on polished wood panel, wooden frame'},
@@ -559,7 +562,7 @@ const P=[
 
 const COL=[['Lamps','lotus-lamp','var(--saff)','sf'],['Driftwood art','driftwood-perch','var(--emer)',''],['Figurines','nritya-dancers','var(--peac)',''],['Bottle & vase art','peacock-bottle','var(--mag)',''],['Wall art','leaf-panel','var(--red)',''],['Plant stands','stump-stand','var(--emer)','']];
 const CC=Object.fromEntries(COL.map(c=>[c[0],c[2]]));
-const VID=['heron-bird','curve-driftwood','burl-trunk','stump-stand','swan-bird','peacock-bottle','nritya-dancers','hoopoe-bird','vine-vase','flute-player','jute-bottles','sunflower-lamp','twin-birds-lamp','lotus-lamp'];
+const VID=['parrot-bird','heron-bird','curve-driftwood','burl-trunk','stump-stand','swan-bird','peacock-bottle','nritya-dancers','hoopoe-bird','vine-vase','flute-player','jute-bottles','sunflower-lamp','twin-birds-lamp','lotus-lamp'];
 const BLURB={'Lamps':'Driftwood, carved petals and warm light','Driftwood art':'Shapes found in river wood','Figurines':'Dancers and musicians in gold','Bottle & vase art':'Upcycled glass, jute and beads','Wall art':'Hand-shaped leaves on polished wood','Plant stands':'Whole tree trunks, polished by hand'};
 const VALS=[['Handmade by one maker','In a small Himachal workshop','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z'],['Natural and upcycled','Driftwood, pine, jute, glass','M5 20c8 0 14-6 14-15C10 5 5 11 5 20zM5 20l8-8'],['Made to your size','Custom pieces on request','M4 18 18 4M7 18l-3 0 0-3M14 4h6v6'],['Packed with care','Wrapped to arrive whole','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8']];
 const STEPS=[['Gather','Fallen wood and roots are collected and dried for weeks.'],['Shape','The form is found, then carved and smoothed by hand.'],['Finish','Polish, paint, jute, beads and gold details.'],['Pack','Wrapped with care so it reaches you whole.']];
